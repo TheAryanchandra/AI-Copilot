@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: dev
+
+  cloud:
+    gateway:
+      routes:
+        # Auth Service Routes
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=0
+
+        # Ingestion Service Routes
+        - id: ingestion-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/ingestion/**
+          filters:
+            - StripPrefix=0
+
+        # Embedding Service Routes
+        - id: embedding-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/embedding/**
+          filters:
+            - StripPrefix=0
+
+        # Query Service Routes
+        - id: query-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/query/**
+          filters:
+            - StripPrefix=0
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+jwt:
+  secret: MySuper256BitSecretKeyForJWTSigningPurposesOnlyNeverShareThis123
+  expiration: 86400000
+
+logging:
+  level:
+    com.aicopilot: DEBUG
+    org.springframework.cloud.gateway: DEBUG

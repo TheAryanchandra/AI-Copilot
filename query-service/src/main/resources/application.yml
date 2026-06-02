@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: query-service
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_copilot
+    username: postgres
+    password: postgres123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-api-key-here}
+      base-url: https://api.openai.com/v1
+
+server:
+  port: 8084
+  servlet:
+    context-path: /
+
+qdrant:
+  url: http://localhost:6333
+  api-key: qdrant-key-123
+
+logging:
+  level:
+    com.aicopilot: DEBUG

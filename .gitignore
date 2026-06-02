@@ -1,0 +1,70 @@
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Build
+target/
+out/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+*.zip
+*.tar.gz
+
+# Maven
+.m2/
+.maven/
+
+# Node (for React dashboard later)
+node_modules/
+npm-debug.log
+yarn-error.log
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Test Coverage
+.coverage
+coverage/
+htmlcov/
+
+# Temporary
+*.tmp
+*.bak
+*.swp
+
+# IDE
+.classpath
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Database
+data/
+pgdata/

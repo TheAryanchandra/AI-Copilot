@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: embedding-service
+  profiles:
+    active: dev
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: embedding-service-group
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 1
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-api-key-here}
+      base-url: https://api.openai.com/v1
+
+server:
+  port: 8083
+  servlet:
+    context-path: /
+
+qdrant:
+  url: http://localhost:6333
+  api-key: qdrant-key-123
+
+logging:
+  level:
+    com.aicopilot: DEBUG
